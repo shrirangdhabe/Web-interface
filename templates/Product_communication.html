@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Product Communication</h2>
+
+<h3>Cameras</h3>
+<ul>
+    {% if cams %}
+        {% for cam in cams %}
+        <li>{{ cam }}</li>
+        {% endfor %}
+    {% else %}
+        <li>No cameras configured.</li>
+    {% endif %}
+</ul>
+
+{% if sensors %}
+<h3>Sensors</h3>
+<ul>
+    {% for s in sensors %}
+    <li>{{ s }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<div id="sensor">Waiting for data...</div>
+
+<script>
+    var socket = io();
+    socket.on('sensor_update', function(data) {
+        console.log("New data:", data);
+        document.getElementById("sensor").innerText = JSON.stringify(data);
+    });
+</script>
+
+{% endblock %}

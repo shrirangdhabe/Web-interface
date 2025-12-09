@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="home-container">
+    <header class="hero-section">
+        <h1>Welcome to Smart Agriculture</h1>
+        <p>Empowering farmers and gardeners with automation, insights, and sustainability.</p>
+    </header>
+
+    <section class="features">
+        <div class="feature-card">
+            <h2>🌱 Crop Monitoring</h2>
+            <p>Track growth, yield, and soil health with real-time data.</p>
+        </div>
+        <div class="feature-card">
+            <h2>💧 Irrigation Control</h2>
+            <p>Automate watering schedules based on rainfall and soil moisture.</p>
+        </div>
+        <div class="feature-card">
+            <h2>📊 Dashboard Insights</h2>
+            <p>Visualize key metrics like rainfall, land usage, and crop yield.</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Get Started</h2>
+        <p>Explore the dashboard and discover how smart farming can transform your fields.</p>
+        <a href="{{ url_for('dashboard') }}" class="btn">Go to Dashboard</a>
+    </section>
+</div>
+{% endblock %}

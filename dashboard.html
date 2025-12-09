@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Agriculture Dashboard</h2>
+
+<div style="width: 600px; margin: 20px auto;">
+    <canvas id="cropYieldChart"></canvas>
+</div>
+
+<div style="width: 600px; margin: 20px auto;">
+    <canvas id="rainfallChart"></canvas>
+</div>
+
+<div style="width: 600px; margin: 20px auto;">
+    <canvas id="landUsageChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Bar Chart - Crop Yield
+    const cropYieldCtx = document.getElementById('cropYieldChart').getContext('2d');
+    new Chart(cropYieldCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Wheat', 'Rice', 'Maize', 'Soybean'],
+            datasets: [{
+                label: 'Yield (tons)',
+                data: [120, 150, 100, 90],
+                backgroundColor: ['#4CAF50', '#8BC34A', '#CDDC39', '#FFC107']
+            }]
+        }
+    });
+
+    // Line Chart - Rainfall
+    const rainfallCtx = document.getElementById('rainfallChart').getContext('2d');
+    new Chart(rainfallCtx, {
+        type: 'line',
+        data: {
+            labels: ['June', 'July', 'August', 'September', 'October', 'November'],
+            datasets: [{
+                label: 'Rainfall (mm)',
+                data: [120, 90, 140, 100, 80, 110],
+                borderColor: '#2196F3',
+                fill: false,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // Pie Chart - Land Usage
+    const landUsageCtx = document.getElementById('landUsageChart').getContext('2d');
+    new Chart(landUsageCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Crops', 'Livestock', 'Infrastructure'],
+            datasets: [{
+                data: [60, 25, 15],
+                backgroundColor: ['#4CAF50', '#FF9800', '#9E9E9E']
+            }]
+        }
+    });
+</script>
+{% endblock %}
