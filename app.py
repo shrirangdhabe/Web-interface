@@ -1,17 +1,19 @@
 from flask import Flask, render_template
 from flask_socketio import SocketIO, emit
 import requests
+import random, time, threading
 
 
 app = Flask(__name__)
 socketio = SocketIO(app)
 
 ESP32_CAM_URLS = [
-    "http://192.168.1.189",  # CAM 1
-    "http://192.168.1.198",  # CAM 2
-    tomato_img_url='/static/images/tomatoes.jpg'
-   # CAM 3
+    "http://192.168.1.189",
+    "http://192.168.1.198",
+    "http://192.168.1.199",
 ]
+
+tomato_img_url = '/static/images/tomatoes.jpg'
 
 @app.route('/')
 def home():
@@ -69,10 +71,15 @@ def product_communication_dashboard():
     return render_template("product_communication.html",
                            cams=ESP32_CAM_URLS,
                            sensors=sensor_data)
-
-
-if __name__ == "__main__":
-    socketio.run(app, host="0.0.0.0", port=5000)
+def sensor_stream():
+    while True:
+        value = random.randint(200, 500)  # replace with real sensor read
+        socketio.emit("sensor_update", {"time": time.strftime("%H:%M:%S"), "value": value})
+        time.sleep(5)
+if __name__ == '__main__':
+    # run sensor stream thread as daemon so it exits with main process
+    threading.Thread(target=sensor_stream, daemon=True).start()
+    socketio.run(app, debug=True)
 
 #if __name__ == '__main__':
 #    app.run(debug=True)
